@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 120 50% 98%;
+  --foreground: 120 10% 8%;
+  --card: 120 50% 99%;
+  --card-foreground: 120 10% 8%;
+  --popover: 120 50% 99%;
+  --popover-foreground: 120 10% 8%;
+  --primary: 120 60% 25%;
+  --primary-foreground: 120 50% 98%;
+  --secondary: 120 30% 88%;
+  --secondary-foreground: 120 10% 15%;
+  --muted: 120 30% 93%;
+  --muted-foreground: 120 10% 40%;
+  --accent: 120 40% 85%;
+  --accent-foreground: 120 10% 15%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 120 30% 85%;
+  --input: 120 30% 85%;
+  --ring: 120 60% 25%;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: 120 20% 8%;
+  --foreground: 120 50% 95%;
+  --card: 120 20% 10%;
+  --card-foreground: 120 50% 95%;
+  --popover: 120 20% 10%;
+  --popover-foreground: 120 50% 95%;
+  --primary: 120 60% 70%;
+  --primary-foreground: 120 20% 8%;
+  --secondary: 120 20% 15%;
+  --secondary-foreground: 120 50% 90%;
+  --muted: 120 20% 15%;
+  --muted-foreground: 120 20% 60%;
+  --accent: 120 20% 20%;
+  --accent-foreground: 120 50% 90%;
+  --destructive: 0 62.8% 30.6%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 120 20% 20%;
+  --input: 120 20% 20%;
+  --ring: 120 60% 70%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.cricket-gradient {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #15803d 100%);
+}
+
+.score-board {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border: 2px solid #22c55e;
+}
+
+.wicket-animation {
+  animation: wicketPulse 0.6s ease-in-out;
+}
+
+@keyframes wicketPulse {
+  0% { transform: scale(1); background-color: hsl(var(--background)); }
+  50% { transform: scale(1.05); background-color: hsl(0, 84%, 85%); }
+  100% { transform: scale(1); background-color: hsl(var(--background)); }
+}
+
+.boundary-animation {
+  animation: boundaryPulse 0.6s ease-in-out;
+}
+
+@keyframes boundaryPulse {
+  0% { transform: scale(1); background-color: hsl(var(--background)); }
+  50% { transform: scale(1.05); background-color: hsl(120, 84%, 85%); }
+  100% { transform: scale(1); background-color: hsl(var(--background)); }
+}
